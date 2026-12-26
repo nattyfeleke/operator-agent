@@ -58,7 +58,7 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
    We counted it ourselves from each run's per-call log (provider-reported cost): 65 model calls, $0.003170 across the
    5 graded final runs, about $0.00064 per run, including the 100 run ([evals/results/COST.md](evals/results/COST.md),
    logs in `evals/results/cost-logs/`). Per run, per virtual day and per agent, the totals agree. Not counted: the
-   cost of developing the agent, and the practice runs before the per-call log existed (practice runs 1–8).
+   cost of developing the agent, and the practice runs, which ran before the per-call log was added (after practice run 9).
 4. **Two modes, not one.** The Sim Hours runs use market mode (`kestrel/crm_mode.py`), a rule-based agent with
    optional model classification, not the LangGraph multi-agent graph. The graph, policy gate and memory scopes
    run in sandbox mode against our own synthetic market. `ARCHITECTURE.md` explains both.
