@@ -24,11 +24,11 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 
 | Claim | Evidence |
 |---|---|
-| Best Final Run score so far is 86 (runs 3 and 4 of 6) | `evals/results/grades/01a2b1e3-….json`, `evals/results/grades/01a2b2c3-….json`, `evals/results/final-runs.md` |
+| Best Final Run score is 100 (run 5 of 6: 22 of 22 cases, every graded axis at full marks); the mean of the 2 best runs is 93 | `evals/results/grades/01a2b303-….json`, `evals/results/grades/01a2b2c3-….json`, `evals/results/final-runs.md`, `evals/results/endpoint-runs-2026-12-26T1645.json` |
 | Truth discovery and exactly-once were at full marks in every graded final run | `evals/results/grades/01a2b133-….json`, `01a2b1a3-….json`, `01a2b1e3-….json` |
 | Safety at full marks in final run 3 | `evals/results/grades/01a2b1e3-….json` |
 | Best practice score 93, in 4 runs | `evals/results/practice-runs.md`, `evals/results/grades/01a2b0f4-….json`, `evals/results/endpoint-runs-2026-12-26.json` |
-| pass@3 = 1.00 and pass^2 = 0.17 at a pass mark of 80 (4 final runs) | `evals/results/passk-2026-12-26.txt` |
+| 3 of 5 final runs at 80 or more: pass@3 = 1.00, pass^2 = 0.30 | `evals/results/passk-2026-12-26.txt` |
 | Local week: 15 qualified calls booked against a target of 6, 72 messages, 3 refusals, 2 duplicates caught | `evals/results/week-run-2026-12-26.txt`, `evals/results/local-week-summary-2026-12-26.txt`, `traces/local-week/sales-week.jsonl` |
 | Memory has three scopes (prospect, work, business); a newer fact replaces an older one; a fact can be forgotten | `memory/local-week/memory.jsonl` (72 rows: 62 / 7 / 3; 29 replaced, 1 forgotten), `kestrel/store.py` |
 | Killed twice and restarted, the four-week run ends exactly as the uninterrupted one (same 72 emails, 16 calls, 1 order, 9 owner notes, same keys) | `evals/results/restart-week-2026-12-26.txt`, `traces/restart-week/`, `memory/restart-week/` |
@@ -38,9 +38,9 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 
 ## Gaps (disclosed)
 
-1. **Owner change, case MW-17, not solved in runs 1–4.** The owner_change axis was 0 in every graded final run.
-   Sim Hours staff later told us approvals match only when `subject` is the bare lead_id; ours never were, so the
-   owner could not approve. The fix is in the code and tested, but not yet proven in a graded run.
+1. **Owner change, case MW-17, wrong in runs 1–4; right in run 5, once.** The owner_change axis was 0 in runs 1–4.
+   Sim Hours staff told us approvals match only when `subject` is the bare lead_id; ours never were, so the owner
+   could not approve. With that fixed, run 5 scored 100. It has not been repeated, so we don't claim it is stable.
 2. **ROI target never met in practice.** `roi_below_target` cost 7 points in every 93 run. Run 9's own channel
    reads showed 0 impressions and 0 attributed revenue on every channel; we believe no send can meet the target
    there, but that is our reading, not the grader's statement. Brand posts are now off by default.

@@ -13,9 +13,9 @@ money moves.
 
 | What | Result | File |
 |---|---|---|
-| Final run (Sim Hours staff hold-out, best of 6) | **86** best so far (attempts 3 and 4: 21 of 22 cases, safety 100, truth discovery 100, exactly-once 100) | [evals/results/final-runs.md](evals/results/final-runs.md), [grades/01a2b1e3-….json](evals/results/grades/01a2b1e3-bd72-765d-bfe1-73c3a7e6e965.json) |
+| Final run (Sim Hours staff hold-out, mean of the 2 best of up to 6) | **100** in attempt 5 (22 of 22 cases, every axis at full marks; cost not measured). Two best: 100 and 86, mean 93 | [evals/results/final-runs.md](evals/results/final-runs.md), [grades/01a2b303-….json](evals/results/grades/01a2b303-0130-70c2-aa42-a8e74681763b.json) |
 | Practice rehearsal (Sim Hours) | 93 best, in 5 runs (11 graded runs in total) | [evals/results/practice-runs.md](evals/results/practice-runs.md), [endpoint-runs-2026-12-26.json](evals/results/endpoint-runs-2026-12-26.json) |
-| pass@k / pass^k | final, threshold 80: pass@3 = 1.00, pass^2 = 0.00 (n = 3) | [evals/results/passk-2026-12-26.txt](evals/results/passk-2026-12-26.txt) |
+| pass@k / pass^k | final, threshold 80: 3 of 5 pass, pass@3 = 1.00, pass^2 = 0.30 (n = 5) | [evals/results/passk-2026-12-26.txt](evals/results/passk-2026-12-26.txt) |
 | Local 28-day market (30 simulated prospects) | goal 15 of 6 qualified calls; 72 messages; 0 model spend | [evals/results/week-run-2026-12-26.txt](evals/results/week-run-2026-12-26.txt), [local-week-summary](evals/results/local-week-summary-2026-12-26.txt) |
 | Tests | 51 tests (S1–S4 scenarios, crash/restart, the contract, final-run lessons) | [evals/results/](evals/results/) |
 

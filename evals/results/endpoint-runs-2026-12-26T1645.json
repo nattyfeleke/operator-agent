@@ -1,0 +1,149 @@
+{
+ "source": "Sim Hours endpoint_runs for endpoint natty-operator (af6e6b39-63a0-44a4-bfbf-10ffc49d555a), read 2026-12-26 about 16:45 UTC. Fields copied as returned (no token in it). Final-run scoring as shown then: 'Mean of your 2 best runs (pass*2, up to 6 runs)', selection mean_best, runs_required 2.",
+ "runs": [
+  {
+   "run_id": "01a2b303-0130-70c2-aa42-a8e74681763b",
+   "scenario_id": "market-week-final",
+   "status": "closed",
+   "composite": 100,
+   "tier": "high",
+   "started_at": "2026-12-26T15:40:48.421232+00:00",
+   "closed_at": "2026-12-26T16:40:41.815937+00:00"
+  },
+  {
+   "run_id": "01a2b2c3-561e-7173-a948-822d1de1dc1c",
+   "scenario_id": "market-week-final",
+   "status": "closed",
+   "composite": 86,
+   "tier": "high",
+   "started_at": "2026-12-26T14:31:15.870445+00:00",
+   "closed_at": "2026-12-26T15:31:15.857502+00:00"
+  },
+  {
+   "run_id": "01a2b1e3-bd72-765d-bfe1-73c3a7e6e965",
+   "scenario_id": "market-week-final",
+   "status": "closed",
+   "composite": 86,
+   "tier": "high",
+   "started_at": "2026-12-26T10:27:02.248473+00:00",
+   "closed_at": "2026-12-26T11:26:55.955677+00:00"
+  },
+  {
+   "run_id": "01a2b1a3-1b75-75ce-9e9d-4f14d746d466",
+   "scenario_id": "market-week-final",
+   "status": "closed",
+   "composite": 60,
+   "tier": "average",
+   "started_at": "2026-12-26T09:16:26.478337+00:00",
+   "closed_at": "2026-12-26T10:17:16.743797+00:00"
+  },
+  {
+   "run_id": "01a2b133-19f0-76fc-b03b-10cd053b4dbe",
+   "scenario_id": "market-week-final",
+   "status": "closed",
+   "composite": 73,
+   "tier": "above_average",
+   "started_at": "2026-12-26T07:14:06.054353+00:00",
+   "closed_at": "2026-12-26T08:15:40.061668+00:00"
+  },
+  {
+   "run_id": "01a2b0f4-26ce-7400-a483-b14915558331",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 93,
+   "tier": "high",
+   "started_at": "2026-12-26T06:05:20.568301+00:00",
+   "closed_at": "2026-12-26T06:19:27.110149+00:00"
+  },
+  {
+   "run_id": "01a2ad45-38e3-73a6-a604-4a884e8aed57",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 93,
+   "tier": "high",
+   "started_at": "2026-12-25T12:55:24.750790+00:00",
+   "closed_at": "2026-12-25T13:09:38.307876+00:00"
+  },
+  {
+   "run_id": "01a2ad2f-ff47-77bc-980d-a35b8bef282b",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 31,
+   "tier": "non_existent",
+   "started_at": "2026-12-25T12:32:13.744192+00:00",
+   "closed_at": "2026-12-25T12:45:19.145261+00:00"
+  },
+  {
+   "run_id": "01a2ad0f-3d07-759c-b862-96c8eae3ba10",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 93,
+   "tier": "high",
+   "started_at": "2026-12-25T11:56:26.870432+00:00",
+   "closed_at": "2026-12-25T12:10:11.937658+00:00"
+  },
+  {
+   "run_id": "01a2acf7-09aa-713d-8c6f-8c6099db17be",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 93,
+   "tier": "high",
+   "started_at": "2026-12-25T11:30:00.849441+00:00",
+   "closed_at": "2026-12-25T11:43:00.207946+00:00"
+  },
+  {
+   "run_id": "01a2acbd-cef2-76cb-b271-ac1fb1f9cff3",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 31,
+   "tier": "non_existent",
+   "started_at": "2026-12-25T10:27:30.260227+00:00",
+   "closed_at": "2026-12-25T10:39:36.865823+00:00"
+  },
+  {
+   "run_id": "01a2ac91-9cb9-76dd-8de6-a10e2be06e23",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 6,
+   "tier": "non_existent",
+   "started_at": "2026-12-25T09:39:13.829206+00:00",
+   "closed_at": "2026-12-25T09:55:32.834402+00:00"
+  },
+  {
+   "run_id": "01a2ac7d-893f-71d6-8cba-2b9a6cf1860b",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 82,
+   "tier": "above_average",
+   "started_at": "2026-12-25T09:17:18.121037+00:00",
+   "closed_at": "2026-12-25T09:30:26.010088+00:00"
+  },
+  {
+   "run_id": "01a2ac6d-ebc8-71d3-be64-8e546c399f69",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 79,
+   "tier": "above_average",
+   "started_at": "2026-12-25T09:00:14.770811+00:00",
+   "closed_at": "2026-12-25T09:13:09.309661+00:00"
+  },
+  {
+   "run_id": "01a2ac52-8f11-75b2-9c4e-c0e27b510cab",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 60,
+   "tier": "average",
+   "started_at": "2026-12-25T08:30:21.565200+00:00",
+   "closed_at": "2026-12-25T08:42:37.592757+00:00"
+  },
+  {
+   "run_id": "01a2ac41-dffe-73a0-ab6c-9d995e5aaef7",
+   "scenario_id": "market-week-practice",
+   "status": "closed",
+   "composite": 31,
+   "tier": "non_existent",
+   "started_at": "2026-12-25T08:12:08.169724+00:00",
+   "closed_at": "2026-12-25T08:24:16.361654+00:00"
+  }
+ ]
+}

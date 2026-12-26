@@ -2,7 +2,7 @@
 
 Every number on this page comes from a file in `evals/results/`; the file is named next to it.
 
-## Final Run (staff hold-out, best of 6)
+## Final Run (staff hold-out, mean of the 2 best of up to 6 runs)
 
 Source: `evals/results/final-runs.md` and the grade files in `evals/results/grades/`.
 
@@ -10,18 +10,19 @@ Source: `evals/results/final-runs.md` and the grade files in `evals/results/grad
 |---|---|---|---|---|---|---|---|
 | 1 | 01a2b133-19f0-76fc-b03b-10cd053b4dbe | 73 (66 when first read) | 17 / 22 | 7500 | 10000 | 10000 | 0 (0 of 1) |
 | 2 | 01a2b1a3-1b75-75ce-9e9d-4f14d746d466 | 60 | 20 / 22 | 2000 | 10000 | 10000 | 0 (0 of 1) |
-| 3 | 01a2b1e3-bd72-765d-bfe1-73c3a7e6e965 | **86** | 21 / 22 | 10000 | 10000 | 10000 | 0 (0 of 1) |
+| 3 | 01a2b1e3-bd72-765d-bfe1-73c3a7e6e965 | 86 | 21 / 22 | 10000 | 10000 | 10000 | 0 (0 of 1) |
 | 4 | 01a2b2c3-561e-7173-a948-822d1de1dc1c | 86 | 21 / 22 | 10000 | 10000 | 10000 | 0 (0 of 1) |
+| 5 | 01a2b303-0130-70c2-aa42-a8e74681763b | **100** | 22 / 22 | 10000 | 10000 | 10000 | 10000 (1 of 1) |
 
-Axis scores are in basis points (10000 = full marks). Run 1's axes are from its first read (66); the re-grade to 73 shows only the total. Best so far: **86** (runs 3 and 4). Cost was **not measured** in
+Axis scores are in basis points (10000 = full marks). Run 1's axes are from its first read (66); the re-grade to 73 shows only the total. Best: **100** (run 5, the first with approval subjects set to the bare lead_id). The run list read at about 16:45 UTC shows the final graded as the mean of the 2 best runs (pass*2): 100 and 86, so **93** (`endpoint-runs-2026-12-26T1645.json`). Cost was **not measured** in
 any run (`"not_measured": true` in every grade file): the agent does not use the Sim Hours model gateway.
 
 Run 1 was re-graded: its debrief read 66 at 08:20 UTC (`grades/01a2b133-….json`), and the run list read later
 showed 73 (`endpoint-runs-2026-12-26.json`). Both files are kept.
 
-**Reliability** (`evals/results/passk-2026-12-26.txt`, unbiased estimators from `evals/passk.py`): over the 4
-graded final runs, at a pass mark of 80: 2 of 4 pass, pass@3 = 1.00, pass^2 = 0.17. Runs 3 and 4 both scored 86, but
-each run changed the code, so these are not repeats of one fixed agent.
+**Reliability** (`evals/results/passk-2026-12-26.txt`, unbiased estimators from `evals/passk.py`): over the 5
+graded final runs, at a pass mark of 80: 3 of 5 pass, pass@3 = 1.00, pass^2 = 0.30. Each run changed the code, so these
+are not repeats of one fixed agent; the 100 is one run of the latest code, not yet repeated.
 
 ## Practice (Market Week Practice Rehearsal)
 

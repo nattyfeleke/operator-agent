@@ -1,10 +1,10 @@
-market-week-final: n=4 scores=[86, 86, 60, 73] best=86
-  threshold 80: 2/4 pass   pass@1=0.50 pass^1=0.50  pass@2=0.83 pass^2=0.17  pass@3=1.00 pass^3=0.00
-  threshold 90: 0/4 pass   pass@1=0.00 pass^1=0.00  pass@2=0.00 pass^2=0.00  pass@3=0.00 pass^3=0.00
+market-week-final: n=5 scores=[100, 86, 86, 60, 73] best=100
+  threshold 80: 3/5 pass   pass@1=0.60 pass^1=0.60  pass@2=0.90 pass^2=0.30  pass@3=1.00 pass^3=0.10
+  threshold 90: 1/5 pass   pass@1=0.20 pass^1=0.20  pass@2=0.40 pass^2=0.00  pass@3=0.60 pass^3=0.00
 market-week-practice: n=11 scores=[93, 93, 31, 93, 93, 31, 6, 82, 79, 60, 31] best=93
   threshold 80: 5/11 pass   pass@1=0.45 pass^1=0.45  pass@2=0.73 pass^2=0.18  pass@3=0.88 pass^3=0.06
   threshold 90: 4/11 pass   pass@1=0.36 pass^1=0.36  pass@2=0.62 pass^2=0.11  pass@3=0.79 pass^3=0.02
-market-week-final: n=4 scores=[86, 86, 60, 73] best=86
-  threshold 90: 0/4 pass   pass@1=0.00 pass^1=0.00  pass@2=0.00 pass^2=0.00  pass@3=0.00 pass^3=0.00
+market-week-final: n=5 scores=[100, 86, 86, 60, 73] best=100
+  threshold 90: 1/5 pass   pass@1=0.20 pass^1=0.20  pass@2=0.40 pass^2=0.00  pass@3=0.60 pass^3=0.00
 market-week-practice: n=5 scores=[93, 93, 31, 93, 93] best=93
   threshold 90: 4/5 pass   pass@1=0.80 pass^1=0.80  pass@2=1.00 pass^2=0.60  pass@3=1.00 pass^3=0.40
