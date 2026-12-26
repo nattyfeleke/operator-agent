@@ -41,6 +41,7 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 | Replaced and forgotten memory, and promises, survive a restart | `tests/test_memory_restart.py`, [memory/MEMORY.md](memory/MEMORY.md) |
 | Killed twice and resumed, the trace matches the uninterrupted run step for step (955 steps) | [traces/TRACES.md](traces/TRACES.md), section Restart |
 | Local week model cost $0.0000: per-agent and per-day totals reconcile with the run total | [traces/TRACES.md](traces/TRACES.md), section Model cost |
+| The 5 graded final runs cost $0.003170 in model calls (65 calls, all email classification, gpt-4o-mini via OpenRouter); per-run, per-day and per-agent totals agree | [evals/results/COST.md](evals/results/COST.md), `evals/results/cost-logs/` |
 | 53 tests pass | `evals/results/pytest-2026-12-26.txt` |
 | Each failure guard is proven: its test fails without the guard and passes with it (8 of 8) | `evals/results/mutation-check-2026-12-26.txt`, `evals/mutation_check.py` |
 | No message left the sandbox | Every write goes to the Sim Hours world's own tools (market mode) or to `kestrel/world.py`, a local SQLite sandbox (sandbox mode); there is no real email, payment or CRM client in the code |
@@ -53,10 +54,11 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 2. **ROI target never met in practice.** `roi_below_target` cost 7 points in every 93 run. Run 9's own channel
    reads showed 0 impressions and 0 attributed revenue on every channel; we believe no send can meet the target
    there, but that is our reading, not the grader's statement. Brand posts are now off by default.
-3. **Cost was not measured.** Every grade file says `not measured: the run used no model gateway`. The agent's
-   optional model calls go to OpenRouter (cohort key; rule R14 in `kestrel/models.py` stops them once an agent has spent $0.25 in a virtual day), and their
-   log (`model_calls.jsonl`) stays on the VPS with each run. We have no file that totals that spend, so we
-   make no cost claim for Week 3. The local week used no model ($0.00).
+3. **Cost is our own count, not the grader's.** Every grade file says `not measured: the run used no model gateway`.
+   We counted it ourselves from each run's per-call log (provider-reported cost): 65 model calls, $0.003170 across the
+   5 graded final runs, about $0.00064 per run, including the 100 run ([evals/results/COST.md](evals/results/COST.md),
+   logs in `evals/results/cost-logs/`). Per run, per virtual day and per agent, the totals agree. Not counted: the
+   cost of developing the agent, and the practice runs before the per-call log existed (practice runs 1–8).
 4. **Two modes, not one.** The Sim Hours runs use market mode (`kestrel/crm_mode.py`), a rule-based agent with
    optional model classification, not the LangGraph multi-agent graph. The graph, policy gate and memory scopes
    run in sandbox mode against our own synthetic market. `ARCHITECTURE.md` explains both.

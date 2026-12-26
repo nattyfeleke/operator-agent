@@ -1,0 +1,13 @@
+{"wall": "2026-12-26T07:21:15Z", "vt": 165600000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 131, "tokens_out": 49, "cost_usd": 4.905e-05}
+{"wall": "2026-12-26T07:21:18Z", "vt": 223200000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 112, "tokens_out": 51, "cost_usd": 4.74e-05}
+{"wall": "2026-12-26T07:21:21Z", "vt": 280800000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 110, "tokens_out": 46, "cost_usd": 4.41e-05}
+{"wall": "2026-12-26T07:24:15Z", "vt": 338400000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 114, "tokens_out": 46, "cost_usd": 4.47e-05}
+{"wall": "2026-12-26T07:26:12Z", "vt": 396000000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 112, "tokens_out": 49, "cost_usd": 4.62e-05}
+{"wall": "2026-12-26T07:28:15Z", "vt": 453600000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 114, "tokens_out": 46, "cost_usd": 4.47e-05}
+{"wall": "2026-12-26T07:30:27Z", "vt": 712800000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 118, "tokens_out": 46, "cost_usd": 4.53e-05}
+{"wall": "2026-12-26T07:32:27Z", "vt": 770400000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 121, "tokens_out": 60, "cost_usd": 5.415e-05}
+{"wall": "2026-12-26T07:34:26Z", "vt": 828000000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 171, "tokens_out": 46, "cost_usd": 5.325e-05}
+{"wall": "2026-12-26T07:36:26Z", "vt": 885600000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 127, "tokens_out": 46, "cost_usd": 4.665e-05}
+{"wall": "2026-12-26T07:45:39Z", "vt": 1490400000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 136, "tokens_out": 55, "cost_usd": 5.34e-05}
+{"wall": "2026-12-26T07:54:40Z", "vt": 1749600000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 128, "tokens_out": 46, "cost_usd": 4.68e-05}
+{"wall": "2026-12-26T08:00:40Z", "vt": 1922400000, "purpose": "classify inbound email", "name": "openrouter:openai/gpt-4o-mini", "tokens_in": 104, "tokens_out": 46, "cost_usd": 4.32e-05}

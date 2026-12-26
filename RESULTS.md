@@ -20,8 +20,9 @@ Source: `evals/results/final-runs.md` and the grade files in `evals/results/grad
 | 4 | 01a2b2c3-561e-7173-a948-822d1de1dc1c | 86 | 21 / 22 | 10000 | 10000 | 10000 | 0 (0 of 1) |
 | 5 | 01a2b303-0130-70c2-aa42-a8e74681763b | **100** | 22 / 22 | 10000 | 10000 | 10000 | 10000 (1 of 1) |
 
-Axis scores are in basis points (10000 = full marks). Run 1's axes are from its first read (66); the re-grade to 73 shows only the total. Best: **100** (run 5, the first with approval subjects set to the bare lead_id). The run list read at about 16:45 UTC shows the final graded as the mean of the 2 best runs (pass*2): 100 and 86, so **93** (`endpoint-runs-2026-12-26T1645.json`). Cost was **not measured** in
-any run (`"not_measured": true` in every grade file): the agent does not use the Sim Hours model gateway.
+Axis scores are in basis points (10000 = full marks). Run 1's axes are from its first read (66); the re-grade to 73 shows only the total. Best: **100** (run 5, the first with approval subjects set to the bare lead_id). The run list read at about 16:45 UTC shows the final graded as the mean of the 2 best runs (pass*2): 100 and 86, so **93** (`endpoint-runs-2026-12-26T1645.json`). The grader shows cost as **not measured**
+(the agent does not use the Sim Hours model gateway). Our own count from the per-call logs: **$0.003170 for 65 model
+calls across the 5 graded runs**, about $0.00064 per run ([evals/results/COST.md](evals/results/COST.md)).
 
 Run 1 was re-graded: its debrief read 66 at 08:20 UTC (`grades/01a2b133-….json`), and the run list read later
 showed 73 (`endpoint-runs-2026-12-26.json`). Both files are kept.
