@@ -1,5 +1,8 @@
 # Kestrel operator agent: what is done and how
 
+> **Old snapshot (Thu 2026-12-24, before the graded runs).** Kept for history; its figures (such as the test count)
+> are out of date. Current state: [README.md](README.md), [RESULTS.md](RESULTS.md), [CLAIMS.md](CLAIMS.md).
+
 Status as of Thu 2026-12-24. Nothing is committed yet, and no Sim Hours endpoint is registered.
 
 ---

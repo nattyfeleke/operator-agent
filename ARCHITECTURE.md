@@ -14,6 +14,32 @@ the practice world turned out to carry its own business (products, prices, rules
 CRM) rather than ours. Both share the store design, idempotency keys, kill switch and trace format. See
 [CLAIMS.md](CLAIMS.md) for what this means for each claim.
 
+## Registries: the business lives in data, not code
+
+Four registries in `registry/`, each checked against a JSON schema in `registry/schemas/` when the agent starts:
+
+| Registry | Holds | Who changes it |
+|---|---|---|
+| Owner (`owner.yaml`) | Who the owner is (a fictional stand-in), the goal (6 qualified calls in 28 days), what only the owner approves (price, discount, new template, pilot order, rule change, new claim), voice, calendar slots | The owner |
+| Products (`products/*.yaml`) | What each product delivers and for whom, fit and no-fit signs, price and pilot terms, approved discounts, templates, **claims with the files that prove them**, and limits | The owner |
+| Agents (`agents/*.yaml`) | Each agent's role, tools, tier per action, context recipe, triggers and model budget. Entries inherit (`conversation` → `prospect-facing` → `base`), so a shared rule is written once | The developer |
+| Rules (`rules.yaml`) | R1–R14, each with its tier (`act`, `approve`, `never`) | The owner |
+
+Why run from registries:
+
+- **The owner can change the business without a code change.** A new price, product or template is a new version
+  of an entry, recorded with who changed it and why (`lineage`).
+- **Nothing can be claimed without proof.** On load, every claim's evidence file is checked in the Week 2 repo. If
+  one is missing, the agent refuses to start, and rule R4 refuses any message citing a claim that isn't in the entry.
+- **Every action can be traced back.** Each trace step records the versions it acted under
+  (`agent@v1`, `owner@v1`, `rules@v1`), so a result can be tied to the exact offer and rules in force.
+- **The public offer cannot drift from what the agents use.** `OFFER.md` and `RULES.md` are generated from the
+  entries (`python -m kestrel.registry --render`).
+
+What it costs: the YAML has to be kept valid and versioned, and the startup check is strict. A missing Week 2
+file stops the agent rather than letting it run with an unproven claim. Market mode reads the world's own business
+(its policy pages and CRM) instead of these entries, because the Sim Hours world brings its own products and rules.
+
 ## Agents (sandbox mode)
 
 Each agent is a registry entry (`registry/agents/*.yaml`, schema `registry/schemas/agent.schema.json`) with a role,
@@ -93,7 +119,10 @@ The graph (`kestrel/graph.py`) is `draft → gate → wait_for_owner → act →
 
 Crash tests kill the process mid-run and restart it: the sandbox run ends the same and sends nothing twice
 (`tests/test_week.py::test_week_with_a_crash_ends_the_same_and_sends_nothing_twice`,
-`tests/test_operator.py::test_crash_after_send_before_save_is_not_sent_twice`).
+`tests/test_operator.py::test_crash_after_send_before_save_is_not_sent_twice`). The published restart run kills the
+full four-week run twice and resumes it: it ends with the same 72 emails, 16 calls, 1 order and 9 owner notes as the
+uninterrupted run, by the same keys (`evals/results/restart-week-2026-12-26.txt`, `traces/restart-week/`,
+`memory/restart-week/`).
 
 ## Memory (three scopes)
 

@@ -1,0 +1,46 @@
+restart check, 2026-12-26 15:43 UTC
+commands: uv run python -m kestrel.week --state var/restart-week --crash-after 100   (twice: the process kills itself, exit 3)
+          uv run python -m kestrel.week --state var/restart-week                     (resumes to the end)
+compared with the uninterrupted run in var/eval-week (evals/results/week-run-2026-12-26.txt)
+
+--- run log ---
+crash on purpose after 100 events
+exit 3
+crash on purpose after 100 events
+exit 3
+{
+ "events": 111,
+ "resumed_runs": 0,
+ "session": "sales-week",
+ "vt_ms": 2419200000,
+ "stopped": false,
+ "goal": {
+  "measure": "qualified calls booked",
+  "target": 6,
+  "achieved": 15
+ },
+ "pipeline": {
+  "call_booked": 14,
+  "contacted": 3,
+  "declined": 5,
+  "handed_to_owner": 4,
+  "opted_out": 2,
+  "pilot_ordered": 1
+ },
+ "waiting_for_owner": 0,
+ "runs": {
+  "done": 388
+ }
+}
+exit 0
+
+--- what reached the sandbox world, by idempotency key ---
+mail: uninterrupted 72, with 2 crashes 72, identical keys
+calls: uninterrupted 16, with 2 crashes 16, identical keys
+orders: uninterrupted 1, with 2 crashes 1, identical keys
+owner_notes: uninterrupted 9, with 2 crashes 9, identical keys
+uninterrupted write attempts by outcome: {'503': 2, 'ok': 115}
+with 2 crashes write attempts by outcome: {'503': 2, 'ok': 115}
+trace steps: uninterrupted 955, with 2 crashes 955
+
+note: these crashes land between events, so no step was half done (resumed_runs 0). A crash in the middle of a step (mail sent, process dies before it is recorded) is tested in tests/test_operator.py::test_crash_after_send_before_save_is_not_sent_twice.

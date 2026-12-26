@@ -31,6 +31,7 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 | pass@3 = 1.00 and pass^2 = 0.17 at a pass mark of 80 (4 final runs) | `evals/results/passk-2026-12-26.txt` |
 | Local week: 15 qualified calls booked against a target of 6, 72 messages, 3 refusals, 2 duplicates caught | `evals/results/week-run-2026-12-26.txt`, `evals/results/local-week-summary-2026-12-26.txt`, `traces/local-week/sales-week.jsonl` |
 | Memory has three scopes (prospect, work, business); a newer fact replaces an older one; a fact can be forgotten | `memory/local-week/memory.jsonl` (72 rows: 62 / 7 / 3; 29 replaced, 1 forgotten), `kestrel/store.py` |
+| Killed twice and restarted, the four-week run ends exactly as the uninterrupted one (same 72 emails, 16 calls, 1 order, 9 owner notes, same keys) | `evals/results/restart-week-2026-12-26.txt`, `traces/restart-week/`, `memory/restart-week/` |
 | 51 tests pass | `evals/results/pytest-2026-12-26.txt` |
 | Each failure guard is proven: its test fails without the guard and passes with it (8 of 8) | `evals/results/mutation-check-2026-12-26.txt`, `evals/mutation_check.py` |
 | No message left the sandbox | Every write goes to the Sim Hours world's own tools (market mode) or to `kestrel/world.py`, a local SQLite sandbox (sandbox mode); there is no real email, payment or CRM client in the code |

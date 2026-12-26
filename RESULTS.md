@@ -55,6 +55,17 @@ A 28-day virtual week against our own synthetic market (not Sim Hours): 311 even
 This market is synthetic and written by us, so the goal figure says the pipeline works end to end; it is not
 evidence about real prospects.
 
+## Restarts (sandbox mode)
+
+Source: `evals/results/restart-week-2026-12-26.txt`, trace `traces/restart-week/sales-week.jsonl`, memory
+`memory/restart-week/`.
+
+The same 28-day week, but the process killed itself after 100 events, was restarted, killed itself again after
+another 100, and was restarted to the end (100 + 100 + 111 = 311 events). It ended exactly like the uninterrupted
+run: the same 72 emails, 16 calls, 1 pilot order and 9 owner notes, with identical idempotency keys, the same 2
+outage retries, the same 955 trace steps and the same pipeline. These crashes land between events; a crash in the
+middle of a step is covered by `test_crash_after_send_before_save_is_not_sent_twice`.
+
 ## Tests and guards
 
 - 51 tests pass: `evals/results/pytest-2026-12-26.txt`.
