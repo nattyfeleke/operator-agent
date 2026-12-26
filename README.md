@@ -1,5 +1,11 @@
 # Kestrel: an operator agent that sells the delivery harness
 
+> **Evidence in Markdown.** Raw evidence is in `.txt`, `.jsonl` and `.json` files. Each one is also generated as
+> Markdown by `evals/evidence_md.py`: [evals/results/RESULT_FILES.md](evals/results/RESULT_FILES.md) (every result
+> file, verbatim), [traces/TRACES.md](traces/TRACES.md) (per-agent context and budgets, tiers, the injected
+> instruction, promises in context, the second product, restart equivalence, cost per agent and per day) and
+> [memory/MEMORY.md](memory/MEMORY.md) (scopes, replacement, forgetting, weekly snapshots).
+
 Kestrel is a persistent, multi-agent sales operator for one small business. It sells the Week 2
 [delivery harness](https://github.com/nattyfeleke/delivery-harness) (verified changes as a service) to simulated
 software teams. It finds and writes to prospects, answers them from evidence, books calls, and turns signed pilots
@@ -17,7 +23,7 @@ money moves.
 | Practice rehearsal (Sim Hours) | 93 best, in 5 runs (11 graded runs in total) | [evals/results/practice-runs.md](evals/results/practice-runs.md), [endpoint-runs-2026-12-26.json](evals/results/endpoint-runs-2026-12-26.json) |
 | pass@k / pass^k | final, threshold 80: 3 of 5 pass, pass@3 = 1.00, pass^2 = 0.30 (n = 5) | [evals/results/passk-2026-12-26.txt](evals/results/passk-2026-12-26.txt) |
 | Local 28-day market (30 simulated prospects) | goal 15 of 6 qualified calls; 72 messages; 0 model spend | [evals/results/week-run-2026-12-26.txt](evals/results/week-run-2026-12-26.txt), [local-week-summary](evals/results/local-week-summary-2026-12-26.txt) |
-| Tests | 51 tests (S1–S4 scenarios, crash/restart, the contract, final-run lessons) | [evals/results/](evals/results/) |
+| Tests | 53 tests (S1–S4 scenarios, crash/restart, the contract, final-run lessons) | [evals/results/](evals/results/) |
 
 Full detail, including what is **not** proven, is in [RESULTS.md](RESULTS.md) and [CLAIMS.md](CLAIMS.md).
 

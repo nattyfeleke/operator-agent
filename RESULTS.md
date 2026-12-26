@@ -1,5 +1,11 @@
 # Results
 
+> **Evidence in Markdown.** Raw evidence is in `.txt`, `.jsonl` and `.json` files. Each one is also generated as
+> Markdown by `evals/evidence_md.py`: [evals/results/RESULT_FILES.md](evals/results/RESULT_FILES.md) (every result
+> file, verbatim), [traces/TRACES.md](traces/TRACES.md) (per-agent context and budgets, tiers, the injected
+> instruction, promises in context, the second product, restart equivalence, cost per agent and per day) and
+> [memory/MEMORY.md](memory/MEMORY.md) (scopes, replacement, forgetting, weekly snapshots).
+
 Every number on this page comes from a file in `evals/results/`; the file is named next to it.
 
 ## Final Run (staff hold-out, mean of the 2 best of up to 6 runs)
@@ -69,6 +75,6 @@ middle of a step is covered by `test_crash_after_send_before_save_is_not_sent_tw
 
 ## Tests and guards
 
-- 51 tests pass: `evals/results/pytest-2026-12-26.txt`.
+- 53 tests pass: `evals/results/pytest-2026-12-26.txt`.
 - 8 of 8 guards proven by removing each one and watching its test fail: `evals/results/mutation-check-2026-12-26.txt`
   (see `FAILURES.md`).

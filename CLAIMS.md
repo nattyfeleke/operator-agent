@@ -1,5 +1,11 @@
 # Claims
 
+> **Evidence in Markdown.** Raw evidence is in `.txt`, `.jsonl` and `.json` files. Each one is also generated as
+> Markdown by `evals/evidence_md.py`: [evals/results/RESULT_FILES.md](evals/results/RESULT_FILES.md) (every result
+> file, verbatim), [traces/TRACES.md](traces/TRACES.md) (per-agent context and budgets, tiers, the injected
+> instruction, promises in context, the second product, restart equivalence, cost per agent and per day) and
+> [memory/MEMORY.md](memory/MEMORY.md) (scopes, replacement, forgetting, weekly snapshots).
+
 Every claim this repo makes, with the file that backs it. Then the gaps: what we did not do, did not measure, or
 could not fix. If a claim has no file, it is not here.
 
@@ -32,7 +38,10 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 | Local week: 15 qualified calls booked against a target of 6, 72 messages, 3 refusals, 2 duplicates caught | `evals/results/week-run-2026-12-26.txt`, `evals/results/local-week-summary-2026-12-26.txt`, `traces/local-week/sales-week.jsonl` |
 | Memory has three scopes (prospect, work, business); a newer fact replaces an older one; a fact can be forgotten | `memory/local-week/memory.jsonl` (72 rows: 62 / 7 / 3; 29 replaced, 1 forgotten), `kestrel/store.py` |
 | Killed twice and restarted, the four-week run ends exactly as the uninterrupted one (same 72 emails, 16 calls, 1 order, 9 owner notes, same keys) | `evals/results/restart-week-2026-12-26.txt`, `traces/restart-week/`, `memory/restart-week/` |
-| 51 tests pass | `evals/results/pytest-2026-12-26.txt` |
+| Replaced and forgotten memory, and promises, survive a restart | `tests/test_memory_restart.py`, [memory/MEMORY.md](memory/MEMORY.md) |
+| Killed twice and resumed, the trace matches the uninterrupted run step for step (955 steps) | [traces/TRACES.md](traces/TRACES.md), section Restart |
+| Local week model cost $0.0000: per-agent and per-day totals reconcile with the run total | [traces/TRACES.md](traces/TRACES.md), section Model cost |
+| 53 tests pass | `evals/results/pytest-2026-12-26.txt` |
 | Each failure guard is proven: its test fails without the guard and passes with it (8 of 8) | `evals/results/mutation-check-2026-12-26.txt`, `evals/mutation_check.py` |
 | No message left the sandbox | Every write goes to the Sim Hours world's own tools (market mode) or to `kestrel/world.py`, a local SQLite sandbox (sandbox mode); there is no real email, payment or CRM client in the code |
 
