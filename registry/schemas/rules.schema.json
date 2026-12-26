@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rules.schema.json",
+  "title": "Owner rules: numbered, each with its owner and scope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "rules"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "rules": {"type": "array", "minItems": 10, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "text", "owner", "scope", "tier", "enforced_in", "since"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^R[0-9]{1,2}$"},
+        "title": {"type": "string"}, "text": {"type": "string"},
+        "owner": {"type": "string"},
+        "scope": {"type": "string", "pattern": "^(business|product:[a-z0-9-]+|agent:[a-z0-9-]+)$"},
+        "tier": {"enum": ["act", "act_tell", "approve", "never"]},
+        "params": {"type": "object"},
+        "enforced_in": {"type": "string"},
+        "since": {"type": "string"},
+        "replaced_by": {"type": ["string", "null"]}
+      }}}
+  }
+}

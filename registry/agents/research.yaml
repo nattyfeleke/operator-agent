@@ -1,0 +1,15 @@
+id: research
+version: 1
+extends: base
+role: Finds the teams a product can really help and adds them to the pipeline with the fit reason.
+goal_measure: prospects added whose fit holds up in conversation
+instructions: Score each new team against the product entry's fit and not-fit signs. Add only teams that fit, with the reason.
+model: {use: none, max_tokens_per_step: 0, cost_cap_usd_day: 0.0, max_turns: 1}
+tools:
+  - {name: pipeline_upsert, tier: act}
+context_recipe: {sources: [new_prospect, product_fit], budget_tokens: 1200, kept_out: [conversation history, prices, secrets]}
+memory: {reads: [business], writes: [prospect]}
+triggers: [new_prospect]
+evals: [fit-uses-product-entry, second-product-needs-no-code]
+lineage:
+  - {version: 1, by: owner, why: first entry, when: "2026-12-24"}

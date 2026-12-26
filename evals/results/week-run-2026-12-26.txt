@@ -1,0 +1,25 @@
+{
+ "events": 311,
+ "resumed_runs": 0,
+ "session": "sales-week",
+ "vt_ms": 2419200000,
+ "stopped": false,
+ "goal": {
+  "measure": "qualified calls booked",
+  "target": 6,
+  "achieved": 15
+ },
+ "pipeline": {
+  "call_booked": 14,
+  "contacted": 3,
+  "declined": 5,
+  "handed_to_owner": 4,
+  "opted_out": 2,
+  "pilot_ordered": 1
+ },
+ "waiting_for_owner": 0,
+ "runs": {
+  "done": 388
+ }
+}
+exit 0

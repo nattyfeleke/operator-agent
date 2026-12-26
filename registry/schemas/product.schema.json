@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product.schema.json",
+  "title": "Product entry: what the owner sells, its evidence and how it is delivered",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "status",
+    "owner",
+    "title",
+    "delivers",
+    "offer",
+    "claims",
+    "limits",
+    "delivery_channel",
+    "capacity",
+    "agents",
+    "objections",
+    "templates",
+    "lineage",
+    "evidence_base"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "live",
+        "paused",
+        "retired"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "delivers": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "for_whom",
+        "fit_signs"
+      ],
+      "properties": {
+        "outcome": {
+          "type": "string"
+        },
+        "for_whom": {
+          "type": "string"
+        },
+        "fit_signs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "not_fit_signs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "currency",
+        "price_cents",
+        "pilot",
+        "approved_discounts"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "price_cents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pilot": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "units": {
+              "type": "integer"
+            },
+            "price_cents": {
+              "type": "integer"
+            },
+            "terms": {
+              "type": "string"
+            }
+          }
+        },
+        "approved_discounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "percent",
+              "when"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "percent": {
+                "type": "number"
+              },
+              "when": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "evidence",
+          "measured"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^c-[a-z0-9-]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "measured": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "delivery_channel": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "factory-v1",
+            "email"
+          ]
+        },
+        "submit": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "order_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "required": [
+        "pilots_at_once"
+      ],
+      "properties": {
+        "pilots_at_once": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lead_time_days": {
+          "type": "integer"
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "objections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "answer_claims"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer_claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer_limits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "purpose",
+          "approved",
+          "body"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "purpose": {
+            "enum": [
+              "first",
+              "follow_up",
+              "reply",
+              "pilot_update"
+            ]
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "body": {
+            "type": "string"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "lineage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "version",
+          "by",
+          "why"
+        ]
+      }
+    },
+    "evidence_base": {
+      "type": "object",
+      "required": [
+        "repo",
+        "local_env",
+        "local_default"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "local_env": {
+          "type": "string"
+        },
+        "local_default": {
+          "type": "string"
+        }
+      },
+      "description": "where the evidence files live: a repository URL and a local checkout used to verify every file exists"
+    }
+  }
+}

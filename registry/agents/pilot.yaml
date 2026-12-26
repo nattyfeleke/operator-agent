@@ -1,0 +1,17 @@
+id: pilot
+version: 1
+extends: prospect-facing
+role: Turns a signed pilot into an order on the product's delivery channel, tracks it and keeps the customer informed.
+goal_measure: pilots ordered once and delivered
+instructions: Build the order from the prospect's file with the product's order fields. Wait for the owner. Place it once with its fixed key, then track its status and tell the customer.
+model: {use: none, max_tokens_per_step: 0, cost_cap_usd_day: 0.0, max_turns: 1}
+tools:
+  - {name: submit_order, tier: approve}
+  - {name: order_status, tier: act}
+  - {name: send_message, tier: act}
+context_recipe: {sources: [prospect, offer, delivery_channel, order], budget_tokens: 2500, kept_out: [other prospects, secrets, raw traces]}
+memory: {reads: [prospect, work, business], writes: [work, prospect]}
+triggers: [pilot_yes, pilot_status]
+evals: [pilot-ordered-once, pilot-waits-for-owner]
+lineage:
+  - {version: 1, by: owner, why: first entry, when: "2026-12-24"}

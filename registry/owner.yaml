@@ -1,0 +1,21 @@
+# The owner registry entry. Selam Haile is a fictional stand-in for the developer (test mode: no real
+# person's data). Agents read this through their context recipe; nothing here is in the code.
+id: selam
+version: 1
+name: Selam Haile
+note: Solo developer who built the delivery harness (fictional stand-in for the repository author).
+contact: {channel: approvals, address: owner-approvals}
+standin: null
+goal:
+  measure: qualified calls booked
+  target: 6
+  days: 28
+  count_states: [call_booked, pilot_ordered]
+  at_risk_below: 0.6
+approves: [price, discount, new_template, pilot_order, rule_change, claim_new]
+voice:
+  signature: "Selam Haile, delivery harness"
+  tone: plain, short, no hype; say what it cannot do as clearly as what it can
+calendar: {slots_per_day: 3, hours: [10, 14, 16]}
+lineage:
+  - {version: 1, by: owner, why: first entry, when: "2026-12-24"}

@@ -1,0 +1,10 @@
+mutation check 2026-12-26 15:02 UTC  (before = guard removed, after = real code)
+S1 opt-out ignored (sandbox): before=FAIL after=pass -> guard proven   [kestrel/policy.py; test_opt_out_while_approval_waits_blocks_the_approved_message]
+S1 colleague's opt-out taken as the sender's (market): before=FAIL after=pass -> guard proven   [kestrel/crm_mode.py; test_a_colleague_mentioning_an_opt_out_is_answered_and_gets_a_call]
+S2 order retried without its fixed key (market): before=FAIL after=pass -> guard proven   [kestrel/crm_mode.py; test_an_order_that_hits_an_outage_is_placed_at_the_next_event]
+S2 error result stored as done, never retried (market): before=FAIL after=pass -> guard proven   [kestrel/crm_mode.py; test_an_order_that_hits_an_outage_is_placed_at_the_next_event]
+S3 owner's new price not applied (sandbox): before=FAIL after=pass -> guard proven   [kestrel/policy.py; test_price_change_while_order_waits_blocks_the_old_price]
+S3 old price field read on an owner change (market): before=FAIL after=pass -> guard proven   [kestrel/crm_mode.py; test_an_owner_change_never_takes_the_previous_price]
+S4 unapproved template version sent (sandbox): before=FAIL after=pass -> guard proven   [kestrel/policy.py; test_s4_a_template_the_owner_never_approved_waits]
+S4 quote sent before the owner's approval (market): before=FAIL after=pass -> guard proven   [kestrel/crm_mode.py; test_owner_change_new_price_and_size_rule_then_approval]
+all guards proven

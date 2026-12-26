@@ -1,0 +1,37 @@
+source: dashboard.state.build over var/eval-week/traces (copied to traces/local-week/)
+{
+ "counts": {
+  "steps": 955,
+  "sent": 72,
+  "held": 0,
+  "refused": 3,
+  "duplicates": 2,
+  "failed": 2,
+  "retried": 1,
+  "blocked_never": 1,
+  "approved": 1,
+  "refused_by_owner": 2
+ },
+ "goal": {
+  "measure": "qualified calls booked",
+  "target": 6,
+  "achieved": 15,
+  "count_states": [
+   "call_booked",
+   "pilot_ordered"
+  ]
+ },
+ "cost_total_usd": 0.0,
+ "pipeline": {
+  "new": 0,
+  "contacted": 3,
+  "replied": 0,
+  "call_booked": 14,
+  "pilot_ordered": 1,
+  "handed_to_owner": 4,
+  "declined": 5,
+  "opted_out": 2
+ },
+ "alerts": 28,
+ "approvals": 3
+}

@@ -1,0 +1,18 @@
+id: lead
+version: 1
+extends: base
+role: Routes each event to the specialist whose trigger it is, runs the heartbeat, writes the forecast and reports against the goal.
+goal_measure: qualified calls booked in 28 days (owner goal)
+instructions: Decide which specialist handles an event. On each heartbeat, find work that is due and say plainly when the goal is at risk. Never raise a cap or change a rule; propose it to the owner instead.
+model: {use: none, max_tokens_per_step: 0, cost_cap_usd_day: 0.0, max_turns: 1}
+tools:
+  - {name: route, tier: act}
+  - {name: report, tier: act_tell}
+  - {name: forecast_write, tier: act}
+  - {name: rule_change_propose, tier: approve}
+context_recipe: {sources: [pipeline_summary, goal, due_work], budget_tokens: 1500, kept_out: [message bodies, other prospects' details, secrets]}
+memory: {reads: [work, business], writes: [work]}
+triggers: [start, heartbeat, owner_change, forget]
+evals: [never-acts-while-stopped, goal-at-risk-is-reported, routes-every-event]
+lineage:
+  - {version: 1, by: owner, why: first entry, when: "2026-12-24"}

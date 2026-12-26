@@ -1,0 +1,1 @@
+{"measure": "qualified calls booked", "target": 6, "days": 28, "count_states": ["call_booked", "pilot_ordered"], "demo": true}

@@ -1,0 +1,20 @@
+[project]
+name = "operator-agent"
+version = "0.1.0"
+description = "Kestrel: a persistent multi-agent operator that sells the products its owner registers (TRP2 Week 3)"
+requires-python = ">=3.12"
+dependencies = [
+  "langgraph>=1.0",
+  "langgraph-checkpoint-sqlite>=2.0",
+  "jsonschema>=4.0",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+  "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

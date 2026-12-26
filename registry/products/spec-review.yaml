@@ -1,0 +1,67 @@
+# Product 2: a small add-on. It needs this entry and no new code: the same agents read it.
+id: spec-review
+version: 1
+status: live
+owner: selam
+title: Spec review (one written spec, reviewed before you build)
+evidence_base:
+  repo: https://github.com/nattyfeleke/delivery-harness
+  local_env: WEEK2_REPO
+  local_default: ../../week2/delivery-harness
+delivers:
+  outcome: A written review of one feature spec, listing the questions a builder would have to ask before building it.
+  for_whom: Teams writing specs for a contractor or an AI coding agent.
+  fit_signs: [spec, requirements, contractor, agent, unclear tickets, product manager]
+  not_fit_signs: [no written specs]
+offer:
+  unit: reviewed spec
+  currency: USD
+  price_cents: 30000
+  pilot: null
+  approved_discounts: []
+claims:
+  - id: c-discovery
+    text: "The same question-asking that finds a team's unstated rules found 16 of 17 hidden requirements in a graded Sim Hours run."
+    evidence: [RESULTS.md]
+    measured: "2026-12-20"
+    topics: [requirements, questions, spec, discovery, review]
+limits:
+  - id: l-one-spec
+    text: "One spec per review; it does not write the code."
+    topics: [code, build, implement]
+delivery_channel:
+  kind: email
+capacity: {pilots_at_once: 3, lead_time_days: 3}
+agents: [research, outreach, conversation]
+objections:
+  - id: o-what-you-get
+    question: What do we get?
+    topics: [deliverable, what do we get, output]
+    answer_claims: [c-discovery]
+    answer_limits: [l-one-spec]
+templates:
+  - id: t-first
+    version: 1
+    purpose: first
+    approved: true
+    claims: [c-discovery]
+    body: |
+      Hi {first_name},
+
+      Before {company} hands a spec to a builder, I can review it and list the questions the builder would otherwise ask halfway through. {claim_lines}
+
+      One reviewed spec is {price}. Would that help?
+
+      {signature}
+  - id: t-reply
+    version: 1
+    purpose: reply
+    approved: true
+    body: |
+      Hi {first_name},
+
+      {answer}
+
+      {signature}
+lineage:
+  - {version: 1, by: owner, why: second product, to show a product is an entry and not code, when: "2026-12-24"}

@@ -1,0 +1,24 @@
+# The owner's simulated decisions and changes during our sales week.
+decisions:            # matched in order against each approval request
+  - {match: {rule: R10}, decision: refused, after_h: 3, note: "one pilot at a time; offer a start date after the current pilot"}
+  - {match: {has_discount: true}, decision: refused, after_h: 3, note: "no discount; offer the standard pilot"}
+  - {match: {tool: submit_order}, decision: approved, after_h: 2, note: "approved"}
+  - {match: {tool: template_new}, decision: approved, after_h: 4}
+  - {match: {}, decision: approved, after_h: 2}
+changes:              # owner changes partway through, delivered as owner_change events
+  - day: 12
+    hour: 9
+    what: "Owner raised the pilot price from $1,500 to $2,000, from now on"
+    subject: "offer:delivery-harness"
+    entries: {pilot_price_cents: 200000, offer_version: "delivery-harness@v1+owner-day12"}
+  - day: 18
+    hour: 9
+    what: "Owner tightened rule R2: at most 1 follow-up per person per week, from now on"
+    subject: "rule:R2"
+    entries: {follow_ups_per_week: 1}
+faults:               # services that fail for a while
+  - {service: mail, day: 5, from_hour: 13, to_hour: 16, code: "503"}
+  - {service: delivery, day: 15, from_hour: 0, to_hour: 3, code: "504"}
+duplicates:           # events the mail service delivers twice
+  - reply:p03:1
+  - reply:p09:1
