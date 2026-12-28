@@ -76,6 +76,6 @@ middle of a step is covered by `test_crash_after_send_before_save_is_not_sent_tw
 
 ## Tests and guards
 
-- 53 tests pass: `evals/results/pytest-2026-12-26.txt`.
+- 55 tests pass: `evals/results/pytest-2026-12-28.txt`.
 - 8 of 8 guards proven by removing each one and watching its test fail: `evals/results/mutation-check-2026-12-26.txt`
   (see `FAILURES.md`).

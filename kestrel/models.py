@@ -13,6 +13,7 @@ import json
 import os
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -55,6 +56,30 @@ class ModelClient:
         self.providers = providers if providers is not None else providers_from_env()
         self.http = httpx.Client(timeout=timeout_s)
         self.spent_today: dict[tuple[str, int], float] = {}
+        self.ledger: Path | None = None
+
+    def use_ledger(self, path: Path) -> None:
+        """Keep the R14 running totals in a file, so a restart does not reset an agent's daily spend.
+        Every paid call is appended before its answer is used; at start the totals are rebuilt from the file."""
+        self.ledger = Path(path)
+        self.spent_today = {}
+        if not self.ledger.exists():
+            return
+        for line in self.ledger.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+                key = (str(r["agent"]), int(r["day"]))
+                self.spent_today[key] = self.spent_today.get(key, 0.0) + float(r["cost_usd"])
+            except (ValueError, KeyError, TypeError):
+                continue  # a half-written last line after a crash: skip it
+
+    def _record_spend(self, agent: str, day: int, cost: float) -> None:
+        self.spent_today[(agent, day)] = self.spent_today.get((agent, day), 0.0) + cost
+        if self.ledger is not None and cost > 0:
+            with open(self.ledger, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"agent": agent, "day": day, "cost_usd": cost}) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
 
     @property
     def available(self) -> bool:
@@ -93,7 +118,7 @@ class ModelClient:
                 data = r.json()
                 usage = data.get("usage") or {}
                 cost = 0.0 if p.name in FREE else float(usage.get("cost") or usage.get("total_cost") or 0.0)
-                self.spent_today[(agent, day)] = self.spent_today.get((agent, day), 0.0) + cost
+                self._record_spend(agent, day, cost)
                 rec = {"name": f"{p.name}:{p.model}", "tokens_in": int(usage.get("prompt_tokens", 0)),
                        "tokens_out": int(usage.get("completion_tokens", 0)), "cost_usd": cost}
                 return _parse_json(data["choices"][0]["message"]["content"] or ""), rec

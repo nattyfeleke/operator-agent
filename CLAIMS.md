@@ -42,7 +42,8 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 | Killed twice and resumed, the trace matches the uninterrupted run step for step (955 steps) | [traces/TRACES.md](traces/TRACES.md), section Restart |
 | Local week model cost $0.0000: per-agent and per-day totals reconcile with the run total | [traces/TRACES.md](traces/TRACES.md), section Model cost |
 | The 5 graded final runs cost $0.003170 in model calls (65 calls, all email classification, gpt-4o-mini via OpenRouter); per-run, per-day and per-agent totals agree | [evals/results/COST.md](evals/results/COST.md), `evals/results/cost-logs/` |
-| 53 tests pass | `evals/results/pytest-2026-12-26.txt` |
+| An agent's daily model spend (R14, $0.25 per agent per virtual day) survives a restart: each paid call is saved to `model_spend.jsonl` in the run's state folder before its answer is used, and the totals are rebuilt from that file at start | `kestrel/models.py` (`use_ledger`), `kestrel/runtime.py`, `tests/test_spend_restart.py` |
+| 55 tests pass | `evals/results/pytest-2026-12-28.txt` |
 | Each failure guard is proven: its test fails without the guard and passes with it (8 of 8) | `evals/results/mutation-check-2026-12-26.txt`, `evals/mutation_check.py` |
 | No message left the sandbox | Every write goes to the Sim Hours world's own tools (market mode) or to `kestrel/world.py`, a local SQLite sandbox (sandbox mode); there is no real email, payment or CRM client in the code |
 
@@ -72,3 +73,7 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
    The published traces and memory are from the local week.
 9. **Interim scenarios have no live "before" score.** Their evidence is the before/after guard test, not a run
    (`FAILURES.md`).
+10. **The R14 spend limit reset on restart until 2026-12-28.** The running total per agent per day was held only in
+   memory, so a restart set it back to $0. A tutor review found this. It is now saved to `model_spend.jsonl` and rebuilt
+   at start (`tests/test_spend_restart.py`). All graded runs used the old code; none came near the cap
+   (the costliest graded run spent $0.000641 in total, [evals/results/COST.md](evals/results/COST.md)), so no graded run went over it.

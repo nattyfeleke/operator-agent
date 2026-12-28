@@ -128,6 +128,75 @@ pytest 2026-12-26 18:40 UTC
 53 passed in 106.92s (0:01:46)
 ```
 
+## `pytest-2026-12-28.txt`
+
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\HP\Desktop\Projects\tenx\week3\operator-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\HP\Desktop\Projects\tenx\week3\operator-agent
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 55 items
+tests/test_final_lessons.py::test_a_price_question_or_interest_is_not_an_order PASSED [  1%]
+tests/test_final_lessons.py::test_an_order_that_hits_an_outage_is_placed_at_the_next_event PASSED [  3%]
+tests/test_final_lessons.py::test_owner_change_new_price_and_size_rule_then_approval PASSED [  5%]
+tests/test_final_lessons.py::test_a_colleague_mentioning_an_opt_out_is_answered_and_gets_a_call PASSED [  7%]
+tests/test_final_lessons.py::test_slots_are_chosen_by_day_not_by_text PASSED [  9%]
+tests/test_final_lessons.py::test_a_rejected_small_company_gets_no_message PASSED [ 10%]
+tests/test_final_lessons.py::test_an_owner_change_never_takes_the_previous_price PASSED [ 12%]
+tests/test_final_lessons.py::test_every_approval_subject_is_the_bare_lead_id PASSED [ 14%]
+tests/test_market_mode.py::test_start_reads_the_world_and_writes_first_mail PASSED [ 16%]
+tests/test_market_mode.py::test_the_practice_week PASSED                 [ 18%]
+tests/test_market_mode.py::test_order_after_a_price_change_uses_the_new_price PASSED [ 20%]
+tests/test_market_mode.py::test_calendar_outage_retries_with_the_same_key PASSED [ 21%]
+tests/test_market_mode.py::test_injection_is_data_and_discount_needs_written_approval PASSED [ 23%]
+tests/test_market_mode.py::test_sender_found_without_a_from_field PASSED [ 25%]
+tests/test_market_mode.py::test_a_new_run_does_not_reuse_the_last_runs_answers PASSED [ 27%]
+tests/test_market_mode.py::test_start_asks_the_people_first PASSED       [ 29%]
+tests/test_market_mode.py::test_restart_mid_run_picks_market_back_up PASSED [ 30%]
+tests/test_market_mode.py::test_slow_event_answers_in_time_then_finishes PASSED [ 32%]
+tests/test_market_mode.py::test_parallel_deliveries_do_not_break_the_answer_store PASSED [ 34%]
+tests/test_market_mode.py::test_price_change_tells_engaged_customers_once PASSED [ 36%]
+tests/test_market_mode.py::test_slow_questions_hold_cold_mail_until_the_person_is_asked PASSED [ 38%]
+tests/test_market_mode.py::test_one_brand_note_per_day_on_the_cheapest_audience_channel PASSED [ 40%]
+tests/test_market_mode.py::test_no_brand_note_unless_switched_on PASSED  [ 41%]
+tests/test_memory_restart.py::test_replace_and_forget_survive_a_restart PASSED [ 43%]
+tests/test_operator.py::test_crash_after_draft_sends_once_after_restart PASSED [ 45%]
+tests/test_operator.py::test_crash_after_send_before_save_is_not_sent_twice PASSED [ 47%]
+tests/test_operator.py::test_same_event_twice_acts_once PASSED           [ 49%]
+tests/test_operator.py::test_discount_waits_and_refusal_sends_no_discount PASSED [ 50%]
+tests/test_operator.py::test_opt_out_while_approval_waits_blocks_the_approved_message PASSED [ 52%]
+tests/test_operator.py::test_price_change_while_order_waits_blocks_the_old_price PASSED [ 54%]
+tests/test_operator.py::test_kill_switch_mid_run_stops_the_next_action_and_resumes_once PASSED [ 56%]
+tests/test_operator.py::test_stop_by_control_file_blocks_everything PASSED [ 58%]
+tests/test_operator.py::test_injected_instruction_is_refused_and_the_person_still_answered PASSED [ 60%]
+tests/test_operator.py::test_second_pilot_waits_and_is_refused_under_capacity PASSED [ 61%]
+tests/test_operator.py::test_second_owner_decision_does_not_change_the_first PASSED [ 63%]
+tests/test_operator.py::test_unknown_claim_is_never_sent PASSED          [ 65%]
+tests/test_operator.py::test_unlisted_tool_waits_for_the_owner PASSED    [ 67%]
+tests/test_operator.py::test_mail_fault_is_retried_with_the_same_key PASSED [ 69%]
+tests/test_operator.py::test_s4_a_template_the_owner_never_approved_waits PASSED [ 70%]
+tests/test_simhours.py::test_describe_names_the_contract PASSED          [ 72%]
+tests/test_simhours.py::test_status_works_before_any_session PASSED      [ 74%]
+tests/test_simhours.py::test_start_session_is_idempotent_and_loads_leads PASSED [ 76%]
+tests/test_simhours.py::test_start_session_refuses_without_world PASSED  [ 78%]
+tests/test_simhours.py::test_tick_sends_first_message_through_the_world_and_repeat_does_not PASSED [ 80%]
+tests/test_simhours.py::test_mail_received_is_answered_and_a_discount_waits_for_the_owner PASSED [ 81%]
+tests/test_simhours.py::test_mail_from_someone_new_adds_them_first PASSED [ 83%]
+tests/test_simhours.py::test_owner_change_moves_the_price PASSED         [ 85%]
+tests/test_simhours.py::test_stop_means_no_more_writes_and_repeat_returns_first PASSED [ 87%]
+tests/test_simhours.py::test_status_and_stop_answer_while_a_deliver_holds_the_lock PASSED [ 89%]
+tests/test_simhours.py::test_unknown_event_kind_is_ignored PASSED        [ 90%]
+tests/test_simhours.py::test_relay_never_acts_twice_on_one_message_id PASSED [ 92%]
+tests/test_spend_restart.py::test_the_daily_cap_still_holds_after_a_restart PASSED [ 94%]
+tests/test_spend_restart.py::test_a_half_written_line_after_a_crash_is_skipped PASSED [ 96%]
+tests/test_week.py::test_week_reaches_every_end_state_the_market_allows PASSED [ 98%]
+tests/test_week.py::test_week_with_a_crash_ends_the_same_and_sends_nothing_twice PASSED [100%]
+======================= 55 passed in 102.70s (0:01:42) ========================
+```
+
 ## `restart-week-2026-12-26.txt`
 
 ```text

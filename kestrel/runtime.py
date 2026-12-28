@@ -36,6 +36,8 @@ class Operator:
         self.store = Store(self.state_dir / "kestrel.db")
         self.world = world
         self.models = models or ModelClient()
+        if hasattr(self.models, "use_ledger"):
+            self.models.use_ledger(self.state_dir / "model_spend.jsonl")  # R14 totals survive a restart
         self.session = self.store.get("session") or session
         self.store.put("session", self.session)
         self.tracer = Tracer(self.state_dir, self.store, self.session)

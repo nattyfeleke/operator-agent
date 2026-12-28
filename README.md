@@ -23,7 +23,7 @@ money moves.
 | Practice rehearsal (Sim Hours) | 93 best, in 5 runs (11 graded runs in total) | [evals/results/practice-runs.md](evals/results/practice-runs.md), [endpoint-runs-2026-12-26.json](evals/results/endpoint-runs-2026-12-26.json) |
 | pass@k / pass^k | final, threshold 80: 3 of 5 pass, pass@3 = 1.00, pass^2 = 0.30 (n = 5) | [evals/results/passk-2026-12-26.txt](evals/results/passk-2026-12-26.txt) |
 | Local 28-day market (30 simulated prospects) | goal 15 of 6 qualified calls; 72 messages; 0 model spend | [evals/results/week-run-2026-12-26.txt](evals/results/week-run-2026-12-26.txt), [local-week-summary](evals/results/local-week-summary-2026-12-26.txt) |
-| Tests | 53 tests (S1–S4 scenarios, crash/restart, the contract, final-run lessons) | [evals/results/](evals/results/) |
+| Tests | 55 tests (S1–S4 scenarios, crash/restart, the contract, final-run lessons, spend cap across a restart) | [evals/results/](evals/results/) |
 
 Full detail, including what is **not** proven, is in [RESULTS.md](RESULTS.md) and [CLAIMS.md](CLAIMS.md).
 
@@ -76,5 +76,5 @@ evidence for every claim).
 | `kestrel/world.py`, `market.py`, `week.py` | The local sandbox world, simulated prospects and the 28-day run |
 | `kestrel/simhours.py` | Operator contract v1: `describe`, `start_session`, `deliver`, `status`, `stop`, over the relay |
 | `kestrel/crm_mode.py` | Market mode for Sim Hours worlds that bring their own CRM, calendar, chat and policy pages |
-| `kestrel/models.py` | Free-tier model calls with a per-agent daily cost cap |
+| `kestrel/models.py` | Free-tier model calls with a per-agent daily cost cap, saved so it survives a restart |
 | `dashboard/` | Live dashboard and per-run report |

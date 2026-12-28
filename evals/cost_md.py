@@ -30,7 +30,8 @@ def main() -> None:
          "grader shows cost as \"not measured\" because the agent does not use the Sim Hours model gateway; this is our own count.\n\n"
          "In market mode the only model use is the conversation step classifying an inbound email "
          "(`openai/gpt-4o-mini` via OpenRouter). Everything else is plain code. Rule R14 stops model calls once an agent "
-         "has spent $0.25 in a virtual day.\n\n",
+         "has spent $0.25 in a virtual day; since 2026-12-28 that running total is saved in `model_spend.jsonl` and "
+         "survives a restart (before, it reset to $0 on restart).\n\n",
          "## Per run\n\n| Run | Score | Model calls | Tokens in | Tokens out | Cost (USD) | Cost per score point |\n|---|---|---|---|---|---|---|\n"]
     for r, cs in runs.items():
         c = sum(x["cost_usd"] for x in cs)

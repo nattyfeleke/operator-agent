@@ -4,7 +4,7 @@
 
 Source: `evals/results/cost-logs/<run id>.jsonl`, one line per model call, copied from each run's `model_calls.jsonl` on the VPS. Cost is what OpenRouter reported for the call (`usage.cost`). The Sim Hours grader shows cost as "not measured" because the agent does not use the Sim Hours model gateway; this is our own count.
 
-In market mode the only model use is the conversation step classifying an inbound email (`openai/gpt-4o-mini` via OpenRouter). Everything else is plain code. Rule R14 stops model calls once an agent has spent $0.25 in a virtual day.
+In market mode the only model use is the conversation step classifying an inbound email (`openai/gpt-4o-mini` via OpenRouter). Everything else is plain code. Rule R14 stops model calls once an agent has spent $0.25 in a virtual day; since 2026-12-28 that running total is saved in `model_spend.jsonl` and survives a restart (before, it reset to $0 on restart).
 
 ## Per run
 
