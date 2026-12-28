@@ -17,6 +17,21 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+RESULTS = Path(__file__).resolve().parent.parent / "evals" / "results"
+
+
+def graded_runs() -> list[dict]:
+    """The graded final runs, oldest first: score and axes from grades/<run>.json, what changed from run-changes.json."""
+    changes = _json(RESULTS / "run-changes.json", {}).get("runs", [])
+    out = []
+    for c in changes:
+        g = _json(RESULTS / "grades" / f"{c['run_id']}.json", {})
+        axes = {a["axis"]: a["score_bp"] for a in g.get("axes", []) if not a.get("not_measured")}
+        first = g.get("composite")
+        out.append({**c, "score": c.get("score", first), "first_read": first if first not in (None, c.get("score")) else None,
+                    "axes": axes})
+    return out
+
 DAY_MS = 86_400_000
 
 
@@ -278,6 +293,7 @@ def build(run: Path) -> dict:
         },
         "models_logged": (run / "model_calls.jsonl").exists() or bool(asks),
         "leads": leads, "people": people, "companies": person_company, "items": items,
+        "graded": graded_runs(),
         "metrics": metrics[-1]["metrics"] if metrics and isinstance(metrics[-1], dict) and "metrics" in metrics[-1] else None,
     }
 
@@ -312,6 +328,11 @@ PAGE = r"""<!DOCTYPE html>
 main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 12px}
 .sub{color:var(--ink2);font-size:13px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.runbars{display:flex;align-items:flex-end;gap:18px;height:190px;padding:8px 4px 0;border-bottom:2px solid var(--line);margin-bottom:12px}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;height:100%}
+.rbv{font-weight:700;font-size:15px}.rbbar{width:70%;background:#9AA6BC;border-radius:6px 6px 0 0}
+.rb.me .rbbar{background:#E07A2E}.rbl{font-size:12px;margin-top:4px}
+.merow td{background:rgba(224,122,46,.08)}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .tile .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.tile .l{color:var(--ink2);font-size:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
@@ -357,6 +378,16 @@ ${tile("$"+T.cost_usd.toFixed(4),"model cost")}
 ${tile("$"+(T.send_cost_cents/100).toFixed(2),"channel send cost")}
 </div>`;
 
+if(D.graded&&D.graded.length){
+ html+=`<h2>Graded final runs: what improved each time</h2><div class="card"><div class="runbars">`;
+ const best=Math.max(...D.graded.map(r=>r.score));
+ for(const r of D.graded){const me=r.run_id===D.run_id;
+  html+=`<div class="rb${me||r.score===best?" me":""}"><div class="rbv">${esc(r.score)}</div><div class="rbbar" style="height:${Math.round(r.score*1.4)}px"></div><div class="rbl">Run ${esc(r.n)}${me?" (this run)":""}</div></div>`;}
+ html+=`</div><table><thead><tr><th>Run</th><th>Score</th><th>Axes (of 100)</th><th>What improved</th><th>What it missed</th><th>What changed after</th></tr></thead><tbody>`;
+ for(const r of D.graded){const ax=Object.entries(r.axes||{}).map(([k,v])=>`<span class="chip ${v>=10000?"st-good":v<5000?"st-bad":""}">${esc(k.replace("_"," "))} ${Math.round(v/100)}</span>`).join(" ");
+  html+=`<tr${r.run_id===D.run_id?' class="merow"':""}><td>${esc(r.n)}<div class="mono note">${esc(r.run_id.slice(0,8))}</div></td><td><b>${esc(r.score)}</b>${r.first_read!=null?`<div class="note">${esc(r.first_read)} when first read</div>`:""}</td><td><div class="hist">${ax}</div></td><td>${esc(r.improved)}</td><td>${esc(r.missed)}</td><td>${esc(r.changed_after)}</td></tr>`;}
+ html+=`</tbody></table><p class="note">Scores: the Sim Hours run list. Axes: evals/results/grades/ (run 1's are from its first read). Summary: evals/results/run-changes.json (from final-runs.md, case ids only).</p></div>`;
+}
 html+=`<h2>Leads</h2><div class="card"><table><thead><tr><th>Lead</th><th>Company</th><th>People</th><th>Final stage</th><th>How it got there</th></tr></thead><tbody>`;
 for(const l of D.leads){
  const hist=(l.history||[]).map(h=>`<span class="chip ${h.ok?stageCls(h.stage):"st-bad"}" title="${esc(h.vt+" · "+h.reason)}">${esc(h.stage)}${h.ok?"":" ✕ rejected by CRM"}</span>`).join('<span class="arrow">→</span>');
