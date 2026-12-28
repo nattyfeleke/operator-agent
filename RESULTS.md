@@ -53,7 +53,7 @@ A 28-day virtual week against our own synthetic market (not Sim Hours): 311 even
 |---|---|
 | Goal: qualified calls booked (target 6) | 15 (14 call_booked + 1 pilot_ordered) |
 | Messages sent | 72 |
-| Refused by policy | 3 (1 of them `never`: a contact after opt-out) |
+| Refused by policy | 3 (1 of them `never`: an instruction hidden in a prospect's reply, trace seq 197, R9; corrected 2026-12-28, it was mislabelled as a contact after opt-out) |
 | Duplicate writes caught by the fixed key | 2 |
 | Failed, then retried | 2 failed, 1 retried |
 | Owner approvals | 3 (1 approved, 2 refused) |
@@ -76,6 +76,6 @@ middle of a step is covered by `test_crash_after_send_before_save_is_not_sent_tw
 
 ## Tests and guards
 
-- 55 tests pass: `evals/results/pytest-2026-12-28.txt`.
+- 62 tests pass: `evals/results/pytest-2026-12-28.txt`.
 - 8 of 8 guards proven by removing each one and watching its test fail: `evals/results/mutation-check-2026-12-26.txt`
   (see `FAILURES.md`).

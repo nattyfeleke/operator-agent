@@ -47,3 +47,26 @@ def test_a_half_written_line_after_a_crash_is_skipped(tmp_path):
     ledger = tmp_path / "model_spend.jsonl"
     ledger.write_text('{"agent": "conversation", "day": 1, "cost_usd": 0.1}\n{"agent": "conv', encoding="utf-8")
     assert client(ledger).spent_today == {("conversation", 1): pytest.approx(0.1)}
+
+
+def test_an_agent_past_its_daily_cap_falls_back_to_plain_code(h):
+    """Inside a real step: the conversation agent's model spend is over the cap, so no call is made, the step says
+    why (R14), and the reply is still handled by plain code."""
+    from conftest import PROSPECTS
+    pid = next(iter(PROSPECTS))
+    h.add(pid)
+    fake = client(h.state / "model_spend.jsonl")
+    fake.spent_today[("conversation", 2)] = 0.30   # spent earlier today
+    h.op.models = fake
+    import os
+    os.environ.pop("KESTREL_NO_MODEL", None)
+    try:
+        h.reply(pid, 1, "Could you tell me more about the audit log?", hour=30)
+    finally:
+        os.environ["KESTREL_NO_MODEL"] = "1"
+    assert fake.http.calls == 0
+    import json
+    steps = [json.loads(l) for l in h.op.tracer.path.read_text(encoding="utf-8").splitlines()]
+    conv = [s for s in steps if s["agent"] == "conversation"]
+    assert any("R14" in s["reason"] for s in conv)
+    assert any(s["action"]["tool"] == "send_message" for s in conv)  # still answered

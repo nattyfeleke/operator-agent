@@ -92,3 +92,18 @@ class Harness:
 @pytest.fixture
 def h(tmp_path: Path) -> Harness:
     return Harness(tmp_path / "state")
+
+
+@pytest.fixture(autouse=True)
+def keep_trace(request, tmp_path):
+    """With KESTREL_TRACE_DIR set, copy each test's trace to <dir>/<test name>.jsonl (evals/autonomy_traces.py uses it)."""
+    yield
+    out = os.environ.get("KESTREL_TRACE_DIR")
+    if not out:
+        return
+    lines = []
+    for f in sorted(tmp_path.rglob("traces/*.jsonl")):
+        lines += f.read_text(encoding="utf-8").splitlines()
+    if lines:
+        Path(out).mkdir(parents=True, exist_ok=True)
+        (Path(out) / f"{request.node.name}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")

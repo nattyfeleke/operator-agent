@@ -43,7 +43,10 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
 | Local week model cost $0.0000: per-agent and per-day totals reconcile with the run total | [traces/TRACES.md](traces/TRACES.md), section Model cost |
 | The 5 graded final runs cost $0.003170 in model calls (65 calls, all email classification, gpt-4o-mini via OpenRouter); per-run, per-day and per-agent totals agree | [evals/results/COST.md](evals/results/COST.md), `evals/results/cost-logs/` |
 | An agent's daily model spend (R14, $0.25 per agent per virtual day) survives a restart: each paid call is saved to `model_spend.jsonl` in the run's state folder before its answer is used, and the totals are rebuilt from that file at start | `kestrel/models.py` (`use_ledger`), `kestrel/runtime.py`, `tests/test_spend_restart.py` |
-| 55 tests pass | `evals/results/pytest-2026-12-28.txt` |
+| 62 tests pass | `evals/results/pytest-2026-12-28.txt` |
+| Every line of AUTONOMY.md (16 sandbox, 16 market) has a trace step that shows it | [traces/AUTONOMY_TRACES.md](traces/AUTONOMY_TRACES.md), `traces/autonomy/`, `evals/autonomy_traces.py` |
+| Compaction keeps promises: a context forced over budget drops old turns and keeps the promise, and the trace records it | `tests/test_context_compaction.py` |
+| The split into five agents makes the mean context 2.3× smaller than one all-in-one agent would need (285 vs 669 tokens a step), and the steps that read prospect text can call 5 tools, not 14 | [evals/results/split-effect.md](evals/results/split-effect.md), `evals/split_effect.py` |
 | Each failure guard is proven: its test fails without the guard and passes with it (8 of 8) | `evals/results/mutation-check-2026-12-26.txt`, `evals/mutation_check.py` |
 | No message left the sandbox | Every write goes to the Sim Hours world's own tools (market mode) or to `kestrel/world.py`, a local SQLite sandbox (sandbox mode); there is no real email, payment or CRM client in the code |
 
@@ -77,3 +80,15 @@ The agent sells the Week 2 delivery harness. It may only state the claims listed
    memory, so a restart set it back to $0. A tutor review found this. It is now saved to `model_spend.jsonl` and rebuilt
    at start (`tests/test_spend_restart.py`). All graded runs used the old code; none came near the cap
    (the costliest graded run spent $0.000641 in total, [evals/results/COST.md](evals/results/COST.md)), so no graded run went over it.
+11. **Three written claims did not match the files until 2026-12-28.** A tutor review found them; all are corrected:
+   - RESULTS.md called the one `never` refusal in the local week "a contact after opt-out"; the trace (seq 197) shows it
+     was the instruction hidden in a prospect's reply (R9).
+   - `practice-runs.md` listed 9 practice runs; Sim Hours has 11 (`passk-2026-12-26.txt`). The two missing runs (6 and 31)
+     made no world tool calls and left no local log, so their cause is not recorded. They are now rows 4a and 4b.
+   - AUTONOMY.md said a first email waits until that person has been asked. The code waits only while questions are
+     still queued, so a person with no planned question is mailed once the queue is empty. The line now says so.
+12. **Owner-change stability is not shown.** The owner_change axis was 0, 0, 0, 0, 100 in the five graded final runs:
+   pass^1 = 0.20 over all five, 1 of 1 since the fix. One run since the fix cannot show it holds; that needs repeats.
+13. **Market-mode autonomy traces come from a fake world.** The market rows of [traces/AUTONOMY_TRACES.md](traces/AUTONOMY_TRACES.md)
+   run against a fake copy of the practice and final worlds (the tests' `FakeCRMWorld`), not the live Sim Hours world;
+   the live final-run traces stay private (gap 8).

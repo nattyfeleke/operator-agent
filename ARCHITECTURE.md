@@ -56,6 +56,32 @@ tools, a tier per action, a context recipe and a model budget.
 The model is optional everywhere: with `KESTREL_NO_MODEL=1` every agent uses plain code and templates, and the
 graded and tested numbers in this repo were all produced that way or with the model only classifying inbound mail.
 
+### Why five agents and not one
+
+1. **Smaller context.** Each step loads only its own agent's recipe, so a model, when used, reads less and is
+   cheaper. The lead routes on event kinds and needs no prospect history; outreach needs the template and offer, not
+   the replies.
+2. **Least privilege.** Each agent can call only the tools in its registry entry. The order tool (`submit_order`)
+   belongs to the pilot agent alone. If a model step goes wrong, the damage is limited to that agent's tools.
+3. **Untrusted text stays in one place.** A prospect's own words reach only the conversation agent (R9: replies are
+   data). That agent cannot place an order; it can only draft one, and the gate refuses it (trace seq 197).
+4. **One owner per decision.** Pricing comes from `policy.current_offer()`, orders from the pilot agent, and approvals
+   from the gate. A wrong answer has one place to look.
+
+**Measured on the local four-week run** ([evals/results/split-effect.md](evals/results/split-effect.md), script
+`evals/split_effect.py`). At each of the 388 context-building steps, we compared the real context with the context one
+all-in-one agent would load for the same event:
+
+| | Five agents | One agent |
+|---|---|---|
+| Mean context per step | 285 tokens | 669 tokens (2.3× more) |
+| Total context over the run | 110,522 tokens | 259,399 tokens |
+| Tools a step that reads prospect text could call | 5 (no `submit_order`) | 14 (all, `submit_order` included) |
+
+**What the split cost:** more code (five recipes, routing), and one event can need two agents (a reply that says
+"yes" is handed from conversation to pilot). **Not measured:** errors per run with one agent. We did not build a
+one-agent version, so this measures what each step must read and could do, not how a single agent would behave.
+
 ## One event, end to end (sandbox mode)
 
 ```

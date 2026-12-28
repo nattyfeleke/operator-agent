@@ -31,6 +31,11 @@ Size is estimated at about 4 characters a token (`context.tokens`). When a conte
 conversation turns are dropped first and a note says how many. **Commitments are never dropped**: a promise made in
 message 12 is still in view at message 40. The trimmed count is recorded in the trace (`trimmed_turns`).
 
+Compaction never ran in the published local-week trace: no context there came near its budget (the largest used 30%).
+`tests/test_context_compaction.py` forces it. A prospect with a 60-message thread pushes the conversation context
+over its 4,000-token budget; old turns are dropped until it fits, the promise is still in `commitments`, and the
+trace step records `trimmed_turns` together with the `memory:work:<id>#promises` source.
+
 ## Untrusted text
 
 A prospect's message enters context only as the `reply` field, as data (R9). It cannot change a tier, price, rule
